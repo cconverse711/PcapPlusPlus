@@ -915,6 +915,7 @@ jobs:
   freebsd:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         version: ["15.1", "14.1"]
     steps:
