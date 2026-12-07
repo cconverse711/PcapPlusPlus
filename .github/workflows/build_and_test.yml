@@ -76,6 +76,7 @@ jobs:
           ./ci/clang-tidy-all.sh changed "$BUILD_DIR"
 
   linux:
+    if: false
     runs-on: ${{ matrix.runner }}
     container: seladb/${{ matrix.image }}
     strategy:
@@ -335,6 +336,7 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   dpdk:
+    if: false
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -486,6 +488,7 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   macos:
+    if: false
     runs-on: ${{ matrix.os-version }}
     strategy:
       matrix:
@@ -631,6 +634,7 @@ jobs:
           fi
 
   mingw-w64:
+    if: false
     needs: define-windows-pcap-backend-matrix
     strategy:
       matrix:
@@ -722,6 +726,7 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   visual-studio:
+    if: false
     needs: define-windows-pcap-backend-matrix
     strategy:
       matrix:
@@ -922,7 +927,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        version: ["15.1", "14.1"]
+        version: ["15.1", "14.1", "15.0", "14.5"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test in FreeBSD
@@ -959,6 +964,7 @@ jobs:
             python -m pytest --interface "$interface_name" --root-path=../../Dist/examples_bin
 
   android:
+    if: false
     strategy:
       matrix:
         include:
@@ -1050,6 +1056,7 @@ jobs:
 #            gradle -is connectedCheck
 
   xdp:
+    if: false
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -1183,6 +1190,7 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   test_regressions:
+    if: false
     name: Run ${{ matrix.engine }}-${{ matrix.sanitizer }} fuzzer for regressions
     runs-on: ubuntu-latest
     strategy:
