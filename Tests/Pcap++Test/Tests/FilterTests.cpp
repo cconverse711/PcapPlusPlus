@@ -78,9 +78,11 @@ PTF_TEST_CASE(TestPcapFiltersLive)
 	ipFilter.parseToString(filterAsString);
 	PTF_ASSERT_TRUE(liveDev->setFilter(ipFilter));
 	std::cout << "filter set at " << nowWithMicros() << std::endl;
+
 	PTF_ASSERT_TRUE(liveDev->startCapture(capturedPackets));
 	std::cout << "capture started at " << nowWithMicros() << std::endl;
 	PTF_ASSERT_TRUE(sendURLRequest("www.google.com"));
+	std::cout << "url request sent at " << nowWithMicros() << std::endl;
 	// let the capture work for couple of seconds
 	int totalSleepTime = incSleep(capturedPackets, 2, 7);
 	PTF_PRINT_VERBOSE("Total sleep time: " << totalSleepTime);
