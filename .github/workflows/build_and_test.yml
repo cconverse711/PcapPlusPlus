@@ -937,6 +937,7 @@ jobs:
           run: |
             set -e
 
+            ifconfig
             echo "Building PcapPlusPlus"
             chmod a+rw /dev/bpf*
             cmake -S . -B Dist
