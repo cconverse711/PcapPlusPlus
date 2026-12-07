@@ -65,10 +65,13 @@ PTF_TEST_CASE(TestPcapFiltersLive)
 
 	for (pcpp::RawPacketVector::VectorIterator iter = capturedPackets.begin(); iter != capturedPackets.end(); iter++)
 	{
+		std::cout << packet.toString() << std::endl;
+	}
+	for (pcpp::RawPacketVector::VectorIterator iter = capturedPackets.begin(); iter != capturedPackets.end(); iter++)
+	{
 		pcpp::Packet packet(*iter);
 		PTF_ASSERT_TRUE(packet.isPacketOfType(pcpp::IPv4));
 		pcpp::IPv4Layer* ipv4Layer = packet.getLayerOfType<pcpp::IPv4Layer>();
-		std::cout << packet.toString() << std::endl;
 		PTF_ASSERT_EQUAL(ipv4Layer->getDstIPAddress(), ipToSearch);
 	}
 	capturedPackets.clear();
