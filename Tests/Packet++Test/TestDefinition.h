@@ -105,6 +105,7 @@ PTF_TEST_CASE(DnsLayerAddResourceOutOfOrderTest);
 PTF_TEST_CASE(DnsOverTcpParsingTest);
 PTF_TEST_CASE(DnsOverTcpCreationTest);
 PTF_TEST_CASE(DnsLayerAddDnsKeyTest);
+PTF_TEST_CASE(DnsNXDomainTest);
 
 // Implemented in DoIpTests.cpp
 PTF_TEST_CASE(DoIpRoutActReqParsing);
@@ -161,6 +162,15 @@ PTF_TEST_CASE(Sll2PacketCreationTest);
 // Implemented in NflogTests.cpp
 PTF_TEST_CASE(NflogPacketParsingTest);
 
+// Implemented in BluetoothHciTests.cpp
+PTF_TEST_CASE(BluetoothHciEventInquiryCompleteTest);
+PTF_TEST_CASE(BluetoothHciEventGenericTest);
+PTF_TEST_CASE(BluetoothHciEventInvalidDataTest);
+PTF_TEST_CASE(BluetoothHciPacketTypeTest);
+PTF_TEST_CASE(BluetoothHciEventCreationTest);
+PTF_TEST_CASE(BluetoothHciEventEditTest);
+PTF_TEST_CASE(BluetoothHciEventEdgeCasesTest);
+
 // Implemented in GreTests.cpp
 PTF_TEST_CASE(GreParsingTest);
 PTF_TEST_CASE(GreCreationTest);
@@ -209,6 +219,7 @@ PTF_TEST_CASE(SipRequestLayerCreationTest);
 PTF_TEST_CASE(SipRequestLayerEditTest);
 PTF_TEST_CASE(SipResponseParseStatusCodeTest);
 PTF_TEST_CASE(SipResponseParseVersionCodeTest);
+PTF_TEST_CASE(SipResponseParseFirstLineTest);
 PTF_TEST_CASE(SipResponseLayerParsingTest);
 PTF_TEST_CASE(SipResponseLayerCreationTest);
 PTF_TEST_CASE(SipResponseLayerEditTest);
@@ -235,6 +246,7 @@ PTF_TEST_CASE(BgpLayerParsingTest);
 PTF_TEST_CASE(BgpLayerCreationTest);
 PTF_TEST_CASE(BgpLayerEditTest);
 PTF_TEST_CASE(BgpOpenMalformedOptionalParamsTest);
+PTF_TEST_CASE(BgpMessageTooShortTest);
 
 // Implemented in SSHTests.cpp
 PTF_TEST_CASE(SSHParsingTest);
@@ -245,6 +257,8 @@ PTF_TEST_CASE(IPSecParsingTest);
 
 // Implemented in DhcpV6Tests.cpp
 PTF_TEST_CASE(DhcpV6ParsingTest);
+PTF_TEST_CASE(DhcpV6RelayMessageParsingTest);
+PTF_TEST_CASE(DhcpV6RelayMessageCreationTest);
 PTF_TEST_CASE(DhcpV6CreationTest);
 PTF_TEST_CASE(DhcpV6EditTest);
 

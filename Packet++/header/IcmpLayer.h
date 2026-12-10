@@ -129,11 +129,11 @@ namespace pcpp
 	typedef struct icmp_echo_request
 	{
 		/// a pointer to the header data
-		icmp_echo_hdr* header;
+		icmp_echo_hdr* header = nullptr;
 		/// most echo requests/replies contain some payload data. This is the data length
-		size_t dataLength;
+		size_t dataLength = 0;
 		/// most echo requests/replies contain some payload data. This is a pointer to this data
-		uint8_t* data;
+		uint8_t* data = nullptr;
 	} icmp_echo_request;
 
 	/// @typedef icmp_echo_reply
@@ -374,7 +374,8 @@ namespace pcpp
 			return getMessageType() == type;
 		}
 
-		/// @return ICMP echo (ping) request data. If the layer isn't of type ICMP echo request nullptr is returned
+		/// @return ICMP echo (ping) request data. If the layer isn't of type ICMP echo request or is too short to
+		/// contain icmp_echo_hdr nullptr is returned
 		icmp_echo_request* getEchoRequestData();
 
 		/// Set echo (ping) request message data
@@ -388,7 +389,8 @@ namespace pcpp
 		icmp_echo_request* setEchoRequestData(uint16_t id, uint16_t sequence, uint64_t timestamp, const uint8_t* data,
 		                                      size_t dataLen);
 
-		/// @return ICMP echo reply data. If the layer isn't of type ICMP echo reply nullptr is returned
+		/// @return ICMP echo reply data. If the layer isn't of type ICMP echo reply or is too short to contain
+		/// icmp_echo_hdr nullptr is returned
 		icmp_echo_reply* getEchoReplyData();
 
 		/// Set echo (ping) reply message data

@@ -5,6 +5,7 @@
 #include "Packet.h"
 #include "PacketUtils.h"
 #include "Logger.h"
+#include <algorithm>
 #include <sstream>
 #include "EndianPortable.h"
 
@@ -125,7 +126,7 @@ namespace pcpp
 
 	icmp_echo_request* IcmpLayer::getEchoRequestData()
 	{
-		if (!isMessageOfType(ICMP_ECHO_REQUEST))
+		if (!isMessageOfType(ICMP_ECHO_REQUEST) || m_DataLen < sizeof(icmp_echo_hdr))
 			return nullptr;
 
 		m_EchoData.header = reinterpret_cast<icmp_echo_hdr*>(m_Data);
@@ -146,7 +147,7 @@ namespace pcpp
 
 	icmp_echo_reply* IcmpLayer::getEchoReplyData()
 	{
-		if (!isMessageOfType(ICMP_ECHO_REPLY))
+		if (!isMessageOfType(ICMP_ECHO_REPLY) || m_DataLen < sizeof(icmp_echo_hdr))
 			return nullptr;
 
 		m_EchoData.header = reinterpret_cast<icmp_echo_hdr*>(m_Data);
@@ -645,8 +646,11 @@ namespace pcpp
 			curLayer = curLayer->getNextLayer();
 		}
 
-		ScalarBuffer<uint16_t> buffer;
-		buffer.buffer = reinterpret_cast<uint16_t*>(getIcmpHeader());
+		// a quoted IPv4 header may claim (in its IHL) more bytes than the ICMP message holds
+		icmpLen = (std::min)(icmpLen, m_DataLen);
+
+		ScalarBuffer<const uint16_t> buffer;
+		buffer.buffer = reinterpret_cast<const uint16_t*>(getIcmpHeader());
 		buffer.len = icmpLen;
 		size_t checksum = computeChecksum(&buffer, 1);
 
