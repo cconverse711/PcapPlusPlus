@@ -15,6 +15,12 @@
 #include "../Common/PcapFileNamesDef.h"
 #include "../Common/TestUtils.h"
 
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <sstream>
+#include <string>
+
 extern PcapTestArgs PcapTestGlobalArgs;
 
 static int incSleep(const pcpp::RawPacketVector& capturedPackets, size_t expectedPacketCount, int maxTimeToSleep)
@@ -32,6 +38,22 @@ static int incSleep(const pcpp::RawPacketVector& capturedPackets, size_t expecte
 	}
 
 	return totalSleepTime;
+}
+
+std::string nowWithMicros()
+{
+	using namespace std::chrono;
+
+	auto now = system_clock::now();
+	auto us = duration_cast<microseconds>(now.time_since_epoch()) % 1000000;
+
+	std::time_t t = system_clock::to_time_t(now);
+	std::tm tm{};
+	gmtime_r(&t, &tm);  // use localtime_r for local time
+
+	std::ostringstream os;
+	os << std::put_time(&tm, "%Y-%m-%d %H:%M:%S") << '.' << std::setfill('0') << std::setw(6) << us.count();
+	return os.str();
 }
 
 PTF_TEST_CASE(TestPcapFiltersLive)
@@ -55,14 +77,23 @@ PTF_TEST_CASE(TestPcapFiltersLive)
 	pcpp::IPFilter ipFilter(filterAddrAsString, pcpp::DST);
 	ipFilter.parseToString(filterAsString);
 	PTF_ASSERT_TRUE(liveDev->setFilter(ipFilter));
+	std::cout << "filter set at " << nowWithMicros() << std::endl;
+
 	PTF_ASSERT_TRUE(liveDev->startCapture(capturedPackets));
+	std::cout << "capture started at " << nowWithMicros() << std::endl;
 	PTF_ASSERT_TRUE(sendURLRequest("www.google.com"));
+	std::cout << "url request sent at " << nowWithMicros() << std::endl;
 	// let the capture work for couple of seconds
 	int totalSleepTime = incSleep(capturedPackets, 2, 7);
 	PTF_PRINT_VERBOSE("Total sleep time: " << totalSleepTime);
 	liveDev->stopCapture();
 	PTF_ASSERT_GREATER_OR_EQUAL_THAN(capturedPackets.size(), 2);
 
+	for (pcpp::RawPacketVector::VectorIterator iter = capturedPackets.begin(); iter != capturedPackets.end(); iter++)
+	{
+		pcpp::Packet packet(*iter);
+		std::cout << packet.toString() << std::endl;
+	}
 	for (pcpp::RawPacketVector::VectorIterator iter = capturedPackets.begin(); iter != capturedPackets.end(); iter++)
 	{
 		pcpp::Packet packet(*iter);
