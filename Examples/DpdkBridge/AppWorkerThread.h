@@ -24,14 +24,14 @@ public:
 	    : m_WorkerConfig(workerConfig), m_Stop(true), m_CoreId(MAX_NUM_OF_CORES + 1)
 	{}
 
-	virtual ~AppWorkerThread()
+	~AppWorkerThread() override
 	{
 		// do nothing
 	}
 
 	// implement abstract methods
 
-	bool run(uint32_t coreId)
+	bool run(uint32_t coreId) override
 	{
 		m_CoreId = coreId;
 		m_Stop = false;
@@ -73,13 +73,13 @@ public:
 		return true;
 	}
 
-	void stop()
+	void stop() override
 	{
 		// assign the stop flag which will cause the main loop to end
 		m_Stop = true;
 	}
 
-	uint32_t getCoreId() const
+	uint32_t getCoreId() const override
 	{
 		return m_CoreId;
 	}
