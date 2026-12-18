@@ -51,7 +51,7 @@ namespace pcpp
 			return castSubRecordAs<Asn1IntegerRecord>(coefficientOffset, "coefficient")->getValueAsString(true);
 		}
 
-		ECPrivateKeyDataView::ECPrivateKeyDataView(Asn1SequenceRecord* root, std::string decoderType)
+		ECPrivateKeyDataView::ECPrivateKeyDataView(const Asn1SequenceRecord* root, std::string decoderType)
 		    : PrivateKeyDataView(root, std::move(decoderType))
 		{
 			for (size_t currOffset = 2; currOffset < root->getSubRecords().size(); currOffset++)

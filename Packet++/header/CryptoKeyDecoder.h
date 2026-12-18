@@ -19,14 +19,14 @@ namespace pcpp
 		class PrivateKeyDataView
 		{
 		protected:
-			explicit PrivateKeyDataView(Asn1SequenceRecord* root, std::string decoderType)
+			explicit PrivateKeyDataView(const Asn1SequenceRecord* root, std::string decoderType)
 			    : m_Root(root), m_DecoderType(std::move(decoderType))
 			{}
 
 			~PrivateKeyDataView() = default;
 
 			template <class Asn1RecordType>
-			Asn1RecordType* castSubRecordAs(int index, const std::string& fieldName) const
+			const Asn1RecordType* castSubRecordAs(int index, const std::string& fieldName) const
 			{
 				try
 				{
@@ -39,7 +39,7 @@ namespace pcpp
 			}
 
 		private:
-			Asn1SequenceRecord* m_Root;
+			const Asn1SequenceRecord* m_Root;
 			std::string m_DecoderType;
 		};
 
@@ -76,7 +76,7 @@ namespace pcpp
 			std::string getCoefficient() const;
 
 		protected:
-			explicit RSAPrivateKeyDataView(Asn1SequenceRecord* root, std::string const& decoderType)
+			explicit RSAPrivateKeyDataView(const Asn1SequenceRecord* root, std::string const& decoderType)
 			    : PrivateKeyDataView(root, decoderType)
 			{}
 
@@ -112,7 +112,7 @@ namespace pcpp
 			std::string getPublicKey() const;
 
 		protected:
-			explicit ECPrivateKeyDataView(Asn1SequenceRecord* root, std::string decoderType);
+			explicit ECPrivateKeyDataView(const Asn1SequenceRecord* root, std::string decoderType);
 
 			~ECPrivateKeyDataView() = default;
 
@@ -159,7 +159,7 @@ namespace pcpp
 
 			~CryptographicKey() = default;
 
-			Asn1SequenceRecord* getRoot() const
+			const Asn1SequenceRecord* getRoot() const
 			{
 				try
 				{
@@ -172,7 +172,7 @@ namespace pcpp
 			}
 
 			template <class Asn1RecordType>
-			Asn1RecordType* castSubRecordAs(int index, const std::string& fieldName) const
+			const Asn1RecordType* castSubRecordAs(int index, const std::string& fieldName) const
 			{
 				try
 				{
@@ -335,7 +335,7 @@ namespace pcpp
 		protected:
 			explicit PrivateKeyData(const std::string& rawData);
 
-			Asn1SequenceRecord* getRoot() const
+			const Asn1SequenceRecord* getRoot() const
 			{
 				return m_Root->castAs<Asn1SequenceRecord>();
 			}

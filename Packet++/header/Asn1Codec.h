@@ -316,6 +316,14 @@ namespace pcpp
 			return m_SubRecords;
 		};
 
+		/// @return A reference to the list of sub-records. It's important to note that any modifications made to
+		/// this list will directly affect the internal structure
+		const PointerVector<Asn1Record>& getSubRecords() const
+		{
+			decodeValueIfNeeded();
+			return m_SubRecords;
+		};
+
 	protected:
 		Asn1ConstructedRecord() = default;
 
@@ -879,14 +887,14 @@ namespace pcpp
 		explicit Asn1BitStringRecord(const std::string& value);
 
 		/// @return The bit string value of this record
-		std::string getValue()
+		std::string getValue() const
 		{
 			decodeValueIfNeeded();
 			return m_Value.toString();
 		};
 
 		/// @return The byte vector value of this record
-		std::vector<uint8_t> getVecValue()
+		std::vector<uint8_t> getVecValue() const
 		{
 			decodeValueIfNeeded();
 			return m_Value.toBytes();
