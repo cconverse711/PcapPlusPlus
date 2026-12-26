@@ -8,13 +8,13 @@ permissions: {}
 jobs:
   check-target:
     runs-on: ubuntu-latest
+    if: >-
+        github.base_ref == 'master' &&
+        (github.head_ref != 'dev' ||
+        github.event.pull_request.head.repo.full_name != github.repository)
     steps:
       # Don't prevent going from dev -> master
       - name: Fail if targeting master
-        if: >-
-          github.base_ref == 'master' &&
-          (github.head_ref != 'dev' ||
-           github.event.pull_request.head.repo.full_name != github.repository)
         run: |
           msg="PRs must target dev, not master. Please edit the PR and change the base branch."
           echo "::error title=Wrong target branch::$msg"
