@@ -17,6 +17,5 @@ noExplicitConstructor:Pcap++/header/PcapFileDevice.h
 unknownMacro:Tests/*
 missingOverride:Examples/*
 cstyleCast:Packet++/*
-cstyleCast:Pcap++/*
 cstyleCast:Tests/*
 cstyleCast:Examples/PcapSearch/dirent-for-Visual-Studio/*
