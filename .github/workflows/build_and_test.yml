@@ -51,9 +51,13 @@ jobs:
           . .venv/bin/activate
           pre-commit run --all-files
 
-  clang-tidy:
+  clang-tidy-linux:
     runs-on: ubuntu-latest
-    container: seladb/alpine317
+    container: seladb/ubuntu2604-pfring
+    env:
+      DPDK_VERSION: 23.11.6
+      BPF_VERSION: 1.7.0
+      XDP_VERSION: 1.6.3
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -62,8 +66,96 @@ jobs:
       - name: Fix checkout ownership
         run: chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
 
+      - name: Install dependencies
+        run: |
+          apt update && apt -y install meson libnuma-dev libpcap-dev
+          pip install --break-system-packages pyelftools
+
+      - name: Restore DPDK cache
+        id: cache-dpdk
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dpdk/install
+          key: dpdk-${{ runner.os }}-$DPDK_VERSION
+
+      - name: Install DPDK
+        if: steps.cache-dpdk.outputs.cache-hit != 'true'
+        run: |
+          wget https://fast.dpdk.org/rel/dpdk-$DPDK_VERSION.tar.xz \
+            && tar -xvf dpdk-$DPDK_VERSION.tar.xz \
+            && rm -rf dpdk-$DPDK_VERSION.tar.xz \
+            && mv dpdk-stable-$DPDK_VERSION dpdk && cd dpdk \
+            && meson setup build -Dmachine=default --prefix=${{ github.workspace }}/dpdk/install \
+            && ninja -C build \
+            && ninja -C build install
+
+      - name: Cache DPDK
+        if: steps.cache-dpdk.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: dpdk/install
+          key: dpdk-${{ runner.os }}-$DPDK_VERSION
+
+      - name: Restore BPF cache
+        id: cache-bpf
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: bpf/install
+          key: bpf-${{ runner.os }}-$BPF_VERSION
+
+      - name: Install BPF
+        if: steps.cache-bpf.outputs.cache-hit != 'true'
+        run: |
+          wget https://github.com/libbpf/libbpf/archive/refs/tags/v$BPF_VERSION.tar.gz \
+            && tar -xvf v$BPF_VERSION.tar.gz \
+            && rm -rf v$BPF_VERSION.tar.gz \
+            && mv libbpf-$BPF_VERSION bpf && cd bpf/src \
+            && make install PREFIX="${{ github.workspace }}/bpf/install"
+
+      - name: Cache BPF
+        if: steps.cache-bpf.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: bpf/install
+          key: bpf-${{ runner.os }}-$BPF_VERSION
+
+      # libxdp was split out from libbpf at v1.0.0, so it needs to be installed too.
+      - name: Restore XDP cache
+        id: cache-xdp
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: xdp/install
+          key: xdp-${{ runner.os }}-$XDP_VERSION
+
+      - name: Install XDP
+        run: |
+          wget https://github.com/xdp-project/xdp-tools/releases/download/v$XDP_VERSION/xdp-tools-$XDP_VERSION.tar.gz \
+            && tar -xvf xdp-tools-$XDP_VERSION.tar.gz \
+            && rm -rf xdp-tools-$XDP_VERSION.tar.gz \
+            && mv xdp-tools-$XDP_VERSION xdp && cd xdp \
+            && PKG_CONFIG_PATH="${{ github.workspace }}/bpf/install/lib64/pkgconfig" ./configure \
+            && make install PREFIX="${{ github.workspace }}/xdp/install"
+
+      - name: Cache XDP
+        if: steps.cache-xdp.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: xdp/install
+          key: xdp-${{ runner.os }}-$XDP_VERSION
+
+      - name: Restore Ccache
+        id: ccache-restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.CCACHE_DIR }}
+          key: ${{ matrix.image }}-ccache-${{ github.run_id }}
+          restore-keys: |
+            ${{ matrix.image }}-ccache
+
       - name: Configure PcapPlusPlus for Static analysis
-        run: cmake -S . -B "$BUILD_DIR"
+        run: |
+          export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${{ github.workspace }}/bpf/install/lib64/pkgconfig:${{ github.workspace }}/xdp/install/lib/pkgconfig"
+          cmake -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" -DPCAPPP_USE_XDP=ON -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT=${{ github.workspace }}/dpdk/install -S . -B $BUILD_DIR
 
       - name: Install clang-tidy
         run: |
@@ -74,6 +166,44 @@ jobs:
       - name: Run clang-tidy on changed files
         run: |
           ./ci/clang-tidy-all.sh changed "$BUILD_DIR"
+
+  clang-tidy-visual-studio:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
+
+      - name: Install WinPcap
+        run: |
+          ci\install_winpcap.bat
+          echo "PCAP_SDK_DIR=C:\\WpdPack" >> $env:GITHUB_ENV
+      - name: Set WinDivert root
+        run: echo "WINDIVERT_DIR=C:\\WinDivert" >> $env:GITHUB_ENV
+
+      - name: Install WinDivert
+        shell: pwsh
+        run: .\ci\install_windivert.ps1 -Target "$env:WINDIVERT_DIR"
+
+        # The visual studio generator is a multi-config generator. This means that the executable will be in a configuration subfolder (e.g., Debug or Release),
+        # relative to the target folder. Example: $(BuildDir)/Test/Packet++Test/Debug/Packet++Test.exe
+      - name: Configure PcapPlusPlus (WinDivert)
+        run: cmake -A x64 -G "Visual Studio 18 2026" -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
+
+      - name: Install clang-tidy
+        run: |
+          python -m pip install clang-tidy==18.1.8
+
+      - name: Run clang-tidy on changed files
+        run: |
+          ./ci/clang-tidy-all.sh changed "$env:BUILD_DIR"
 
   linux:
     runs-on: ${{ matrix.runner }}
