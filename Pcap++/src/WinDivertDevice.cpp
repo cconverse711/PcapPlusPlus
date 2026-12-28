@@ -1,15 +1,16 @@
-#include "WinDivertDevice.h"
-#include "Logger.h"
-#include "Packet.h"
-#include "windivert.h"
-#include "IPv4Layer.h"
-#include "IPv6Layer.h"
-#include "EndianPortable.h"
-#include <iostream>
-#include <windows.h>
-#include <iphlpapi.h>
-#include <winsock2.h>
-#include <chrono>
+#ifdef USE_WINDIVERT
+#	include "WinDivertDevice.h"
+#	include "Logger.h"
+#	include "Packet.h"
+#	include "windivert.h"
+#	include "IPv4Layer.h"
+#	include "IPv6Layer.h"
+#	include "EndianPortable.h"
+#	include <iostream>
+#	include <windows.h>
+#	include <iphlpapi.h>
+#	include <winsock2.h>
+#	include <chrono>
 
 namespace pcpp
 {
@@ -712,3 +713,4 @@ namespace pcpp
 		return message;
 	}
 }  // namespace pcpp
+#endif  // USE_WINDIVERT
