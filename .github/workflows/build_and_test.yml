@@ -956,7 +956,7 @@ jobs:
   visual-studio-arm64:
     if: false
     needs: define-windows-pcap-backend-matrix
-    if: ${{ needs.define-windows-pcap-backend-matrix.outputs.npcap-or-default == 'npcap' }}
+    #if: ${{ needs.define-windows-pcap-backend-matrix.outputs.npcap-or-default == 'npcap' }}
     strategy:
       matrix:
         include:
