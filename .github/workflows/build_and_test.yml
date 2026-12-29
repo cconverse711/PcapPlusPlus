@@ -194,7 +194,7 @@ jobs:
 
       - name: Run clang-tidy
         run: |
-          msbuild "$env:BUILD_DIR\PcapPlusPlus.sln" /p:RunCodeAnalysis=true /p:EnableClangTidyCodeAnalysis=true /p:EnableMicrosoftCodeAnalysis=false
+          msbuild "$env:BUILD_DIR\PcapPlusPlus.slnx" /p:RunCodeAnalysis=true /p:EnableClangTidyCodeAnalysis=true /p:EnableMicrosoftCodeAnalysis=false
 
   linux:
     if: false
