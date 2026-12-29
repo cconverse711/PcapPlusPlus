@@ -197,7 +197,7 @@ jobs:
 
       - name: Install clang-tidy
         run: |
-          python -m pip install clang-tidy==${CLANG_TIDY_VERSION}
+          python -m pip install clang-tidy==$env:CLANG_TIDY_VERSION
 
       - name: Run clang-tidy on changed files
         run: |
