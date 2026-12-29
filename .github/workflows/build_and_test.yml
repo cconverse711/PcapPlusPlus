@@ -149,7 +149,10 @@ jobs:
         # Enable all Linux-specific features except KNI, which is only supported in EOL versions of DPDK.
         run: |
           export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}$GITHUB_WORKSPACE/bpf/install/lib64/pkgconfig:$GITHUB_WORKSPACE/xdp/install/lib/pkgconfig"
-          cmake -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" -DPCAPPP_USE_XDP=ON -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT="$GITHUB_WORKSPACE/dpdk/install" -S . -B $BUILD_DIR
+          cmake -S . -B $BUILD_DIR \
+            -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" \
+            -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT="$GITHUB_WORKSPACE/dpdk/install" \
+            -DPCAPPP_USE_XDP=ON
 
       - name: Install clang-tidy
         run: |
@@ -162,7 +165,7 @@ jobs:
           . .venv/bin/activate
           ./ci/clang-tidy-all.sh changed "$BUILD_DIR"
 
-  clang-tidy-visual-studio:
+  clang-tidy-windows:
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -194,7 +197,10 @@ jobs:
 
       - name: Configure PcapPlusPlus for Static analysis
         # Use ninja because Visual Studio generators don't produce compile commands.
-        run: cmake -G Ninja -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
+        run: >
+          cmake -G Ninja -S . -B "$env:BUILD_DIR"
+          -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }}
+          -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }}
 
       - name: Install clang-tidy
         run: |
