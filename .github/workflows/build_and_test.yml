@@ -68,7 +68,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          apt update && apt -y install meson libnuma-dev libpcap-dev
+          apt update && apt -y install meson libnuma-dev libpcap-dev libelf-dev
           pip install --break-system-packages pyelftools
 
       - name: Restore DPDK cache
