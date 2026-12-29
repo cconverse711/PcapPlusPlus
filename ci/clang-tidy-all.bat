@@ -1,6 +1,9 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
 
+rem Files whose path matches any of these are skipped. "+" is literal here.
+set IGNORE_LIST=/c:"dirent"
+
 for %%I in ("%~dp0..") do set "ROOTPATH=%%~fI"
 
 where clang-tidy
@@ -54,7 +57,7 @@ exit /b %RC%
 
 :check
 rem /r avoids a findstr bug with multiple literal strings.
-set CURFILE| findstr /r /c:"dirent" >nul
+set CURFILE| findstr /r %IGNORE_LIST% >nul
 if not errorlevel 1 (
     setlocal EnableDelayedExpansion
     echo Ignoring: !CURFILE!
