@@ -76,7 +76,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: dpdk/install
-          key: dpdk-${{ runner.os }}-$DPDK_VERSION
+          key: dpdk-${{ runner.os }}-${{ env.DPDK_VERSION }}
 
       - name: Install DPDK
         if: steps.cache-dpdk.outputs.cache-hit != 'true'
@@ -85,7 +85,7 @@ jobs:
             && tar -xvf dpdk-$DPDK_VERSION.tar.xz \
             && rm -rf dpdk-$DPDK_VERSION.tar.xz \
             && mv dpdk-stable-$DPDK_VERSION dpdk && cd dpdk \
-            && meson setup build -Dmachine=default --prefix=${{ github.workspace }}/dpdk/install \
+            && meson setup build -Dmachine=default --prefix="$GITHUB_WORKSPACE/dpdk/install" \
             && ninja -C build \
             && ninja -C build install
 
@@ -94,14 +94,14 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: dpdk/install
-          key: dpdk-${{ runner.os }}-$DPDK_VERSION
+          key: dpdk-${{ runner.os }}-${{ env.DPDK_VERSION }}
 
       - name: Restore BPF cache
         id: cache-bpf
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: bpf/install
-          key: bpf-${{ runner.os }}-$BPF_VERSION
+          key: bpf-${{ runner.os }}-${{ env.BPF_VERSION }}
 
       - name: Install BPF
         if: steps.cache-bpf.outputs.cache-hit != 'true'
@@ -110,14 +110,14 @@ jobs:
             && tar -xvf v$BPF_VERSION.tar.gz \
             && rm -rf v$BPF_VERSION.tar.gz \
             && mv libbpf-$BPF_VERSION bpf && cd bpf/src \
-            && make install PREFIX="${{ github.workspace }}/bpf/install"
+            && make install PREFIX="$GITHUB_WORKSPACE/bpf/install"
 
       - name: Cache BPF
         if: steps.cache-bpf.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: bpf/install
-          key: bpf-${{ runner.os }}-$BPF_VERSION
+          key: bpf-${{ runner.os }}-${{ env.BPF_VERSION }}
 
       # libxdp was split out from libbpf at v1.0.0, so it needs to be installed too.
       - name: Restore XDP cache
@@ -125,7 +125,7 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: xdp/install
-          key: xdp-${{ runner.os }}-$XDP_VERSION
+          key: xdp-${{ runner.os }}-${{ env.XDP_VERSION }}
 
       - name: Install XDP
         run: |
@@ -133,15 +133,15 @@ jobs:
             && tar -xvf xdp-tools-$XDP_VERSION.tar.gz \
             && rm -rf xdp-tools-$XDP_VERSION.tar.gz \
             && mv xdp-tools-$XDP_VERSION xdp && cd xdp \
-            && PKG_CONFIG_PATH="${{ github.workspace }}/bpf/install/lib64/pkgconfig" ./configure \
-            && make install PREFIX="${{ github.workspace }}/xdp/install"
+            && PKG_CONFIG_PATH="$GITHUB_WORKSPACE/bpf/install/lib64/pkgconfig" ./configure \
+            && make install PREFIX="$GITHUB_WORKSPACE/xdp/install"
 
       - name: Cache XDP
         if: steps.cache-xdp.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: xdp/install
-          key: xdp-${{ runner.os }}-$XDP_VERSION
+          key: xdp-${{ runner.os }}-${{ env.XDP_VERSION }}
 
       - name: Restore Ccache
         id: ccache-restore
@@ -154,8 +154,8 @@ jobs:
 
       - name: Configure PcapPlusPlus for Static analysis
         run: |
-          export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}${{ github.workspace }}/bpf/install/lib64/pkgconfig:${{ github.workspace }}/xdp/install/lib/pkgconfig"
-          cmake -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" -DPCAPPP_USE_XDP=ON -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT=${{ github.workspace }}/dpdk/install -S . -B $BUILD_DIR
+          export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}$GITHUB_WORKSPACE/bpf/install/lib64/pkgconfig:$GITHUB_WORKSPACE/xdp/install/lib/pkgconfig"
+          cmake -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" -DPCAPPP_USE_XDP=ON -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT="$GITHUB_WORKSPACE/dpdk/install" -S . -B $BUILD_DIR
 
       - name: Install clang-tidy
         run: |
