@@ -665,7 +665,7 @@ namespace pcpp
 		auto now = std::chrono::system_clock::now();
 		auto duration = now.time_since_epoch();
 		auto nanoSecs = std::chrono::duration_cast<std::chrono::nanoseconds>(duration).count();
-		timespec ts = { nanoSecs / 1'000'000'000, nanoSecs % 1'000'000'000 };
+		timespec ts = { nanoSecs / 1'000'000'000, static_cast<long>(nanoSecs % 1'000'000'000) };
 
 		return { linkType, packetLength, ts };
 	}
