@@ -165,6 +165,7 @@ jobs:
 
       - name: Run clang-tidy on changed files
         run: |
+          . .venv/bin/activate
           ./ci/clang-tidy-all.sh changed "$BUILD_DIR"
 
   clang-tidy-visual-studio:
@@ -192,8 +193,13 @@ jobs:
         shell: pwsh
         run: .\ci\install_windivert.ps1 -Target "$env:WINDIVERT_DIR"
 
+      - name: Set up Visual Studio environment
+        uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1.13.0
+        with:
+          arch: x64
+
       - name: Configure PcapPlusPlus for Static analysis
-        run: cmake -A x64 -G "Visual Studio 18 2026" -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
+        run: cmake -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
 
       - name: Install clang-tidy
         run: |
