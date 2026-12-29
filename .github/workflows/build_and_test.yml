@@ -199,7 +199,8 @@ jobs:
           arch: x64
 
       - name: Configure PcapPlusPlus for Static analysis
-        run: cmake -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
+        # Use ninja because Visual Studio generators don't produce compile commands.
+        run: cmake -G Ninja -DPCAP_ROOT=${{ env.PCAP_SDK_DIR }} -DPCAPPP_USE_WINDIVERT=ON -DWinDivert_ROOT=${{ env.WINDIVERT_DIR }} -S . -B "$env:BUILD_DIR"
 
       - name: Install clang-tidy
         run: |
