@@ -162,6 +162,7 @@ jobs:
           python3 -m pip install clang-tidy==${CLANG_TIDY_VERSION}
 
       - name: Run clang-tidy on changed files
+        # TODO use --werror to enforce warnings as errors
         run: |
           . .venv/bin/activate
           ./ci/clang-tidy-all.py changed "$BUILD_DIR"
@@ -208,11 +209,11 @@ jobs:
           python -m pip install clang-tidy==$env:CLANG_TIDY_VERSION
 
       - name: Run clang-tidy on changed files
+        # TODO use --werror to enforce warnings as errors
         run: |
           python .\ci\clang-tidy-all.py changed "$env:BUILD_DIR"
 
   linux:
-    if: false
     runs-on: ${{ matrix.runner }}
     container: seladb/${{ matrix.image }}
     strategy:
@@ -339,7 +340,6 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   packet-only:
-    if: false
     runs-on: ubuntu-latest
     container: seladb/ubuntu2404
     env:
@@ -411,7 +411,6 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   libpcap-free:
-    if: false
     runs-on: ubuntu-latest
     container: seladb/ubuntu2404
     env:
@@ -474,7 +473,6 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   dpdk:
-    if: false
     runs-on: ubuntu-24.04
     strategy:
       matrix:
@@ -571,7 +569,6 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   pfring:
-    if: false
     runs-on: ubuntu-latest
     container: seladb/ubuntu2604-pfring
     strategy:
@@ -627,7 +624,6 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   macos:
-    if: false
     runs-on: ${{ matrix.os-version }}
     strategy:
       matrix:
@@ -769,7 +765,6 @@ jobs:
           fi
 
   mingw-w64:
-    if: false
     needs: define-windows-pcap-backend-matrix
     strategy:
       matrix:
@@ -861,7 +856,6 @@ jobs:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
   visual-studio:
-    if: false
     needs: define-windows-pcap-backend-matrix
     strategy:
       matrix:
@@ -960,9 +954,8 @@ jobs:
   # WinPcap has no arm64 support, so this job only runs when NPcap credentials are available. Additionally OpenCppCoverage
   # not works with arm64 currently so coverage calculation is disabled for Windows ARM builds.
   visual-studio-arm64:
-    if: false
     needs: define-windows-pcap-backend-matrix
-    #if: ${{ needs.define-windows-pcap-backend-matrix.outputs.npcap-or-default == 'npcap' }}
+    if: ${{ needs.define-windows-pcap-backend-matrix.outputs.npcap-or-default == 'npcap' }}
     strategy:
       matrix:
         include:
@@ -1017,7 +1010,6 @@ jobs:
           python -m pytest --root-path=../../Dist/examples_bin
 
   windivert:
-    if: false
     runs-on: windows-latest
     steps:
       - name: Checkout code
@@ -1061,7 +1053,6 @@ jobs:
           python ci\run_tests\run_tests_windows.py --include-tests windivert --build-dir "$env:BUILD_DIR" --packet-test-exe "Tests/Packet++Test/Debug/Packet++Test.exe" --pcap-test-exe "Tests/Pcap++Test/Debug/Pcap++Test.exe"
 
   freebsd:
-    if: false
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -1101,7 +1092,6 @@ jobs:
             python -m pytest --interface "$interface_name" --root-path=../../Dist/examples_bin
 
   android:
-    if: false
     strategy:
       matrix:
         include:
@@ -1193,7 +1183,6 @@ jobs:
 #            gradle -is connectedCheck
 
   xdp:
-    if: false
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -1327,7 +1316,6 @@ jobs:
           key: ${{ steps.ccache-restore.outputs.cache-primary-key }}
 
   test_regressions:
-    if: false
     name: Run ${{ matrix.engine }}-${{ matrix.sanitizer }} fuzzer for regressions
     runs-on: ubuntu-latest
     strategy:
