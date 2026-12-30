@@ -1,6 +1,6 @@
-#define LOG_MODULE PcapLogModuleRemoteDevice
-
 #ifdef PCPP_HAS_PCAP_REMOTE_SUPPORT
+
+#	define LOG_MODULE PcapLogModuleRemoteDevice
 
 #	include "PcapRemoteDevice.h"
 #	include "Logger.h"

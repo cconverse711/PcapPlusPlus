@@ -1,6 +1,6 @@
-#define LOG_MODULE PcapLogModuleWinPcapLiveDevice
-
 #if defined(PCPP_HAS_PCAP_LIVE_SUPPORT) && defined(_WIN32)
+
+#	define LOG_MODULE PcapLogModuleWinPcapLiveDevice
 
 #	include "WinPcapLiveDevice.h"
 #	include "Logger.h"
