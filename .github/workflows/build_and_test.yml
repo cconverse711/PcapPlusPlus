@@ -146,10 +146,11 @@ jobs:
           key: xdp-${{ runner.os }}-${{ env.XDP_VERSION }}
 
       - name: Configure PcapPlusPlus for Static analysis
-        # Enable all Linux-specific features except KNI, which is only supported in EOL versions of DPDK.
+        # Enable all features available on Linux except KNI, which is only supported in EOL versions of DPDK.
         run: |
           export PKG_CONFIG_PATH="${PKG_CONFIG_PATH:+$PKG_CONFIG_PATH:}$GITHUB_WORKSPACE/bpf/install/lib64/pkgconfig:$GITHUB_WORKSPACE/xdp/install/lib/pkgconfig"
           cmake -S . -B $BUILD_DIR \
+            -DPCAPPP_BUILD_FUZZERS=ON -DPCAPPP_BUILD_TUTORIALS=ON \
             -DPCAPPP_USE_PF_RING=ON -DPF_RING_ROOT="/PF_RING" \
             -DPCAPPP_USE_DPDK=ON -DDPDK_ROOT="$GITHUB_WORKSPACE/dpdk/install" \
             -DPCAPPP_USE_XDP=ON
