@@ -1,12 +1,14 @@
 #define LOG_MODULE PcapLogModuleWinPcapLiveDevice
 
-#include "WinPcapLiveDevice.h"
-#include "Logger.h"
-#include "TimespecTimeval.h"
-#include "pcap.h"
+#if defined(PCPP_HAS_PCAP_LIVE_SUPPORT) && defined(_WIN32)
 
-#include <memory>
-#include <vector>
+#	include "WinPcapLiveDevice.h"
+#	include "Logger.h"
+#	include "TimespecTimeval.h"
+#	include "pcap.h"
+
+#	include <memory>
+#	include <vector>
 
 namespace pcpp
 {
@@ -117,3 +119,5 @@ namespace pcpp
 	}
 
 }  // namespace pcpp
+
+#endif  // defined(PCPP_HAS_PCAP_LIVE_SUPPORT) && defined(_WIN32)
