@@ -164,7 +164,7 @@ jobs:
       - name: Run clang-tidy on changed files
         run: |
           . .venv/bin/activate
-          ./ci/clang-tidy-all.sh changed "$BUILD_DIR"
+          ./ci/clang-tidy-all.py changed "$BUILD_DIR"
 
   clang-tidy-windows:
     runs-on: windows-latest
@@ -209,7 +209,7 @@ jobs:
 
       - name: Run clang-tidy on changed files
         run: |
-          .\ci\clang-tidy-all.bat changed "$env:BUILD_DIR"
+          python .\ci\clang-tidy-all.py changed "$env:BUILD_DIR"
 
   linux:
     if: false
