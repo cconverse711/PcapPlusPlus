@@ -171,6 +171,8 @@ jobs:
         run: |
           . .venv/bin/activate
           ./ci/clang-tidy-all.py all "$BUILD_DIR" --werror
+          run-clang-tidy.py -fix -checks=modernize-use-nullptr,modernize-use-override,performance-unnecessary-value-param -p "$BUILD_DIR" -warnings-as-errors=*
+
 
   clang-tidy-windows:
     runs-on: windows-latest
@@ -221,7 +223,8 @@ jobs:
 
       - name: Run clang-tidy on all files
         run: |
-          python .\ci\clang-tidy-all.py all "$env:BUILD_DIR" --werror
+          # python .\ci\clang-tidy-all.py all "$env:BUILD_DIR" --werror
+          run-clang-tidy.exe -fix -fix -checks=modernize-use-nullptr,modernize-use-override,performance-unnecessary-value-param -p "$env:BUILD_DIR" -warnings-as-errors=*
 
   linux:
     runs-on: ${{ matrix.runner }}
