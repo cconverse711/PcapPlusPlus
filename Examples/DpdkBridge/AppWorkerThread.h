@@ -24,7 +24,7 @@ public:
 	    : m_WorkerConfig(workerConfig), m_Stop(true), m_CoreId(MAX_NUM_OF_CORES + 1)
 	{}
 
-	virtual ~AppWorkerThread()
+	~AppWorkerThread() override
 	{
 		// do nothing
 	}

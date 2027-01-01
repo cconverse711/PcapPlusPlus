@@ -60,7 +60,7 @@ namespace pcpp
 		explicit RawSocketDevice(const IPAddress& interfaceIP);
 
 		/// A d'tor for this class. It closes the raw socket if not previously closed by calling close()
-		~RawSocketDevice();
+		~RawSocketDevice() override;
 
 		/// Receive a packet on the raw socket. This method has several modes of operation:
 		///  - Blocking/non-blocking - in blocking mode the method will not return until a packet is received on the

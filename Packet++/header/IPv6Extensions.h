@@ -189,7 +189,7 @@ namespace pcpp
 			{}
 
 			/// A d'tor for this class, currently does nothing
-			~IPv6Option()
+			~IPv6Option() override
 			{}
 
 			/// Check if a pointer can be assigned to the TLV record data
@@ -213,7 +213,7 @@ namespace pcpp
 
 			// implement abstract methods
 
-			size_t getTotalSize() const
+			size_t getTotalSize() const override
 			{
 				if (m_Data == nullptr)
 					return 0;
@@ -224,7 +224,7 @@ namespace pcpp
 				return (size_t)(m_Data->recordLen + sizeof(uint16_t));
 			}
 
-			size_t getDataSize() const
+			size_t getDataSize() const override
 			{
 				if (m_Data == nullptr || m_Data->recordType == Pad0OptionType)
 					return 0;

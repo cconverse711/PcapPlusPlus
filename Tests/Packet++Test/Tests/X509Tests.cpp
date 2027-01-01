@@ -317,7 +317,7 @@ PTF_TEST_CASE(X509VariantsParsingTest)
 	{
 		auto x509Cert = pcpp::X509Certificate::fromDERFile("PacketExamples/x509_cert_multilang.der");
 		auto issuerRDNs = x509Cert->getIssuer().getRDNs();
-		auto ouRDN = std::find_if(issuerRDNs.begin(), issuerRDNs.end(), [](pcpp::X509Name::RDN value) {
+		auto ouRDN = std::find_if(issuerRDNs.begin(), issuerRDNs.end(), [](const pcpp::X509Name::RDN& value) {
 			return value.type == pcpp::X520DistinguishedName::OrganizationalUnit;
 		});
 

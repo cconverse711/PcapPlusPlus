@@ -254,14 +254,14 @@ namespace pcpp
 		}
 
 		/// Does nothing for this layer
-		virtual void computeCalculateFields() override
+		void computeCalculateFields() override
 		{}
 
 		/// Identifies the following next layers: SomeIpLayer, SomeIpTpLayer, SomeIpSdLayer. Otherwise sets PayloadLayer
 		void parseNextLayer() override;
 
 		/// @return The string representation of the SOME/IP layer
-		virtual std::string toString() const override;
+		std::string toString() const override;
 
 		/// @return The OSI model layer of this layer
 		OsiModelLayer getOsiModelLayer() const override

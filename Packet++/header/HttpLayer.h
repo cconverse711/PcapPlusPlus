@@ -725,13 +725,13 @@ namespace pcpp
 		class HttpRequestFirstLineException : public std::exception
 		{
 		public:
-			~HttpRequestFirstLineException() noexcept
+			~HttpRequestFirstLineException() noexcept override
 			{}
 			void setMessage(const std::string& message)
 			{
 				m_Message = message;
 			}
-			virtual const char* what() const noexcept
+			const char* what() const noexcept override
 			{
 				return m_Message.c_str();
 			}
@@ -846,13 +846,13 @@ namespace pcpp
 		class HttpResponseFirstLineException : public std::exception
 		{
 		public:
-			~HttpResponseFirstLineException() noexcept
+			~HttpResponseFirstLineException() noexcept override
 			{}
 			void setMessage(const std::string& message)
 			{
 				m_Message = message;
 			}
-			virtual const char* what() const noexcept
+			const char* what() const noexcept override
 			{
 				return m_Message.c_str();
 			}
