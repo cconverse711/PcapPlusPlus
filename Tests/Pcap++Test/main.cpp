@@ -354,7 +354,3 @@ int main(int argc, char* argv[])
 
 	PTF_END_RUNNING_TESTS;
 }
-
-#ifdef _MSC_VER
-#	pragma warning(pop)
-#endif
