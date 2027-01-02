@@ -570,7 +570,7 @@ PTF_TEST_CASE(HttpMalformedResponseTest)
 		                          "Thu, 21 Feb 2013 06:27:11 GMT",
 		                          "AmazonS3" };
 	int index = 0;
-	for (pcpp::HeaderField* field = httpResp->getFirstField(); field != nullptr && !field->isEndOfHeader();
+	for (const pcpp::HeaderField* field = httpResp->getFirstField(); field != nullptr && !field->isEndOfHeader();
 	     field = httpResp->getNextField(field))
 	{
 		PTF_ASSERT_EQUAL(field->getFieldName(), fieldNames[index]);

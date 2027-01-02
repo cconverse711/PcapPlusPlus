@@ -74,7 +74,7 @@ namespace pcpp
 
 	IPv4Address SdpLayer::getOwnerIPv4Address() const
 	{
-		HeaderField* originator = getFieldByName(PCPP_SDP_ORIGINATOR_FIELD);
+		const HeaderField* originator = getFieldByName(PCPP_SDP_ORIGINATOR_FIELD);
 		if (originator == nullptr)
 			return IPv4Address::Zero;
 
@@ -98,7 +98,7 @@ namespace pcpp
 	uint16_t SdpLayer::getMediaPort(const std::string& mediaType) const
 	{
 		int mediaFieldIndex = 0;
-		HeaderField* mediaDesc = getFieldByName(PCPP_SDP_MEDIA_NAME_FIELD, mediaFieldIndex);
+		const HeaderField* mediaDesc = getFieldByName(PCPP_SDP_MEDIA_NAME_FIELD, mediaFieldIndex);
 
 		while (mediaDesc != nullptr)
 		{
@@ -154,7 +154,7 @@ namespace pcpp
 	{
 		auto headerFields = serializer.writeArray(SerializedFields::HeaderFields);
 
-		for (HeaderField* field = getFirstField(); field != nullptr && !field->isEndOfHeader();
+		for (const HeaderField* field = getFirstField(); field != nullptr && !field->isEndOfHeader();
 		     field = getNextField(field))
 		{
 			auto fieldObject = headerFields.writeObject(SdpHeaderFieldObject);

@@ -69,7 +69,7 @@ namespace pcpp
 	{
 		serializer.writeField(SerializedFields::HeaderComplete, isHeaderComplete());
 		auto headerFields = serializer.writeArray(SerializedFields::HeaderFields);
-		for (HeaderField* field = getFirstField(); field != nullptr && !field->isEndOfHeader();
+		for (const HeaderField* field = getFirstField(); field != nullptr && !field->isEndOfHeader();
 		     field = getNextField(field))
 		{
 			auto fieldObject = headerFields.writeObject(HttpHeaderFieldObject);
@@ -119,7 +119,7 @@ namespace pcpp
 
 	std::string HttpRequestLayer::getUrl() const
 	{
-		HeaderField* hostField = getFieldByName(PCPP_HTTP_HOST_FIELD);
+		const HeaderField* hostField = getFieldByName(PCPP_HTTP_HOST_FIELD);
 		if (hostField == nullptr)
 			return m_FirstLine->getUri();
 
@@ -782,7 +782,7 @@ namespace pcpp
 		std::string contentLengthFieldName(PCPP_HTTP_CONTENT_LENGTH_FIELD);
 		std::transform(contentLengthFieldName.begin(), contentLengthFieldName.end(), contentLengthFieldName.begin(),
 		               ::tolower);
-		HeaderField* contentLengthField = getFieldByName(contentLengthFieldName);
+		const HeaderField* contentLengthField = getFieldByName(contentLengthFieldName);
 		if (contentLengthField != nullptr)
 			return atoi(contentLengthField->getFieldValue().c_str());
 		return 0;

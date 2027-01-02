@@ -174,7 +174,7 @@ namespace pcpp
 		return insertField(prevField, newField);
 	}
 
-	HeaderField* TextBasedProtocolMessage::insertField(std::string prevFieldName, const std::string& fieldName,
+	HeaderField* TextBasedProtocolMessage::insertField(const std::string& prevFieldName, const std::string& fieldName,
 	                                                   const std::string& fieldValue)
 	{
 		if (prevFieldName == "")
@@ -392,7 +392,13 @@ namespace pcpp
 			    "Field offset must be greater or equal to zero and less than or equal to the data length");
 	}
 
-	HeaderField* TextBasedProtocolMessage::getFieldByName(std::string fieldName, int index) const
+	HeaderField* TextBasedProtocolMessage::getFieldByName(std::string fieldName, int index)
+	{
+		return const_cast<HeaderField*>(
+		    static_cast<const TextBasedProtocolMessage*>(this)->getFieldByName(fieldName, index));
+	}
+
+	const HeaderField* TextBasedProtocolMessage::getFieldByName(std::string fieldName, int index) const
 	{
 		std::transform(fieldName.begin(), fieldName.end(), fieldName.begin(), ::tolower);
 
@@ -413,7 +419,7 @@ namespace pcpp
 	{
 		int result = 0;
 
-		HeaderField* curField = getFirstField();
+		const HeaderField* curField = getFirstField();
 		while (curField != nullptr)
 		{
 			if (!curField->isEndOfHeader())
@@ -615,12 +621,17 @@ namespace pcpp
 		return (*this);
 	}
 
-	char* HeaderField::getData() const
+	char* HeaderField::getData()
+	{
+		return const_cast<char*>(static_cast<const HeaderField&>(*this).getData());
+	}
+
+	const char* HeaderField::getData() const
 	{
 		if (m_TextBasedProtocolMessage == nullptr)
-			return reinterpret_cast<char*>(m_NewFieldData);
+			return reinterpret_cast<const char*>(m_NewFieldData);
 		else
-			return reinterpret_cast<char*>(m_TextBasedProtocolMessage->m_Data);
+			return reinterpret_cast<const char*>(m_TextBasedProtocolMessage->m_Data);
 	}
 
 	void HeaderField::setNextField(HeaderField* nextField)
@@ -628,7 +639,12 @@ namespace pcpp
 		m_NextField = nextField;
 	}
 
-	HeaderField* HeaderField::getNextField() const
+	HeaderField* HeaderField::getNextField()
+	{
+		return m_NextField;
+	}
+
+	const HeaderField* HeaderField::getNextField() const
 	{
 		return m_NextField;
 	}

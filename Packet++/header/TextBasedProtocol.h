@@ -77,9 +77,11 @@ namespace pcpp
 		HeaderField(TextBasedProtocolMessage* TextBasedProtocolMessage, int offsetInMessage, char nameValueSeparator,
 		            bool spacesAllowedBetweenNameAndValue);
 
-		char* getData() const;
+		char* getData();
+		const char* getData() const;
 		void setNextField(HeaderField* nextField);
-		HeaderField* getNextField() const;
+		HeaderField* getNextField();
+		const HeaderField* getNextField() const;
 		void initNewField(const std::string& name, const std::string& value);
 		void attachToTextBasedProtocolMessage(TextBasedProtocolMessage* message, int fieldOffsetInMessage);
 
@@ -116,10 +118,26 @@ namespace pcpp
 		/// which field to get. The default value is 0 (get the first appearance of the field name as appears on the
 		/// packet)
 		/// @return A pointer to an HeaderField instance, or nullptr if field doesn't exist
-		HeaderField* getFieldByName(std::string fieldName, int index = 0) const;
+		HeaderField* getFieldByName(std::string fieldName, int index = 0);
 
-		/// @return A pointer to the first header field exists in this message, or nullptr if no such field exists
-		HeaderField* getFirstField() const
+		/// Get a pointer to a header field by name. The search is case insensitive, meaning if a field with name "Host"
+		/// exists and the fieldName parameter is "host" (all letter are lower case), this method will return a pointer
+		/// to "Host" field
+		/// @param[in] fieldName The field name
+		/// @param[in] index Optional parameter. If the field name appears more than once, this parameter will indicate
+		/// which field to get. The default value is 0 (get the first appearance of the field name as appears on the
+		/// packet)
+		/// @return A pointer to an HeaderField instance, or nullptr if field doesn't exist
+		const HeaderField* getFieldByName(std::string fieldName, int index = 0) const;
+
+		/// @return A pointer to the first header field that exists in this message, or nullptr if no such field exists
+		HeaderField* getFirstField()
+		{
+			return const_cast<HeaderField*>(static_cast<const TextBasedProtocolMessage*>(this)->getFirstField());
+		}
+
+		/// @return A pointer to the first header field that exists in this message, or nullptr if no such field exists
+		const HeaderField* getFirstField() const
 		{
 			return m_FieldList;
 		}
@@ -129,6 +147,15 @@ namespace pcpp
 		/// @return The field after prevField or nullptr if prevField is the last field. If prevField is nullptr, this
 		/// method will return nullptr
 		HeaderField* getNextField(HeaderField* prevField) const
+		{
+			return const_cast<HeaderField*>(getNextField(static_cast<const HeaderField*>(prevField)));
+		}
+
+		/// Get the field which appears after a certain field
+		/// @param[in] prevField A pointer to the field
+		/// @return The field after prevField or nullptr if prevField is the last field. If prevField is nullptr, this
+		/// method will return nullptr
+		const HeaderField* getNextField(const HeaderField* prevField) const
 		{
 			if (prevField != nullptr)
 				return prevField->getNextField();
@@ -169,7 +196,7 @@ namespace pcpp
 		/// @param[in] fieldName The field name
 		/// @param[in] fieldValue The field value
 		/// @return A pointer to the newly created header field, or nullptr if the field could not be created
-		virtual HeaderField* insertField(std::string prevFieldName, const std::string& fieldName,
+		virtual HeaderField* insertField(const std::string& prevFieldName, const std::string& fieldName,
 		                                 const std::string& fieldValue);
 
 		/// Insert a new field after an existing field
