@@ -606,12 +606,12 @@ namespace pcpp
 		/// Overridden method from IPcapDevice. __BPF filters are currently not implemented for DpdkDevice__
 		/// @param[in] filter Not used in this method
 		/// @return Always false with a "Filters aren't supported in DPDK device" error message
-		bool setFilter(GeneralFilter& filter);
+		bool setFilter(GeneralFilter const& filter);
 
 		/// Overridden method from IPcapDevice. __BPF filters are currently not implemented for DpdkDevice__
 		/// @param[in] filterAsString Not used in this method
 		/// @return Always false with a "Filters aren't supported in DPDK device" error message
-		bool setFilter(std::string filterAsString);
+		bool setFilter(std::string const& filterAsString);
 
 		/// Open the DPDK device. Notice opening the device only makes it ready to use, it doesn't start packet
 		/// capturing. This method initializes RX and TX queues, configures the DPDK port and starts it. Call close() to

@@ -835,7 +835,7 @@ namespace pcpp
 		memset(&m_PrevStats, 0, sizeof(m_PrevStats));
 	}
 
-	bool DpdkDevice::setFilter(GeneralFilter& filter)
+	bool DpdkDevice::setFilter(GeneralFilter const& filter)
 	{
 		// TODO: I think DPDK supports filters
 		PCPP_LOG_ERROR("Filters aren't supported in DPDK device");
@@ -843,7 +843,7 @@ namespace pcpp
 	}
 
 	// cppcheck-suppress passedByValue
-	bool DpdkDevice::setFilter(std::string filterAsString)
+	bool DpdkDevice::setFilter(std::string const& filterAsString)
 	{
 		// TODO: I think DPDK supports filters
 		PCPP_LOG_ERROR("Filters aren't supported in DPDK device");

@@ -16,7 +16,7 @@ public:
 	L2FwdWorkerThread(pcpp::DpdkDevice* rxDevice, pcpp::DpdkDevice* txDevice);
 
 	// d'tor (does nothing)
-	~L2FwdWorkerThread()
+	~L2FwdWorkerThread() override
 	{}
 
 	// implement abstract method
