@@ -30,7 +30,7 @@ public:
 	      m_PacketMatchingEngine(matchingEngine)
 	{}
 
-	virtual ~AppWorkerThread()
+	~AppWorkerThread() override
 	{
 		// do nothing
 	}

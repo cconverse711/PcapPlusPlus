@@ -26,7 +26,7 @@ namespace ptf
 		      m_ConfigTagsToRun(std::move(configTags))
 		{}
 
-		int runTest(TestFunc testFn, std::string const& testName, std::string const& additionalTestTags)
+		int runTest(const TestFunc& testFn, std::string const& testName, std::string const& additionalTestTags)
 		{
 			std::string allTestTags = testName + ";" + additionalTestTags;
 			int result = PTF_RESULT_PASSED;

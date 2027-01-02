@@ -72,7 +72,7 @@ namespace pcpp
 
 		/// A d'tor for this class. Once called it frees the mbuf attached to it (returning it back to the mbuf pool it
 		/// was allocated from)
-		virtual ~MBufRawPacket();
+		~MBufRawPacket() override;
 
 		/// A copy c'tor for this class. The copy c'tor allocates a new mbuf from the same pool the original mbuf was
 		/// allocated from, attaches the new mbuf to this instance of MBufRawPacket and copies the data from the

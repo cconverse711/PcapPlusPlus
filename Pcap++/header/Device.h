@@ -47,7 +47,7 @@ namespace pcpp
 		IFilterableDevice() = default;
 
 	public:
-		virtual ~IFilterableDevice() = default;
+		~IFilterableDevice() override = default;
 
 		/// Set a filter for the device. When implemented by the device, only packets that match the filter will be
 		/// received

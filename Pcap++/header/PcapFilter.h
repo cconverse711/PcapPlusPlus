@@ -209,7 +209,7 @@ namespace pcpp
 		explicit BPFStringFilter(const std::string& filterStr) : m_FilterStr(filterStr)
 		{}
 
-		virtual ~BPFStringFilter()
+		~BPFStringFilter() override
 		{}
 
 		/// A method that parses the class instance into BPF string format

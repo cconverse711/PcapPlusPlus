@@ -367,7 +367,7 @@ namespace pcpp
 		};
 
 		void statsThreadMain(std::atomic<bool>& stopFlag, internal::PcapHandle const& pcapDescriptor,
-		                     StatisticsUpdateContext context)
+		                     const StatisticsUpdateContext& context)
 		{
 			if (context.cbOnStatsUpdate == nullptr)
 			{

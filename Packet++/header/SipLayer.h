@@ -696,13 +696,13 @@ namespace pcpp
 		class SipRequestFirstLineException : public std::exception
 		{
 		public:
-			~SipRequestFirstLineException() noexcept
+			~SipRequestFirstLineException() noexcept override
 			{}
 			void setMessage(const std::string& message)
 			{
 				m_Message = message;
 			}
-			virtual const char* what() const noexcept
+			const char* what() const noexcept override
 			{
 				return m_Message.c_str();
 			}
@@ -822,13 +822,13 @@ namespace pcpp
 		class SipResponseFirstLineException : public std::exception
 		{
 		public:
-			~SipResponseFirstLineException() noexcept
+			~SipResponseFirstLineException() noexcept override
 			{}
 			void setMessage(const std::string& message)
 			{
 				m_Message = message;
 			}
-			virtual const char* what() const noexcept
+			const char* what() const noexcept override
 			{
 				return m_Message.c_str();
 			}

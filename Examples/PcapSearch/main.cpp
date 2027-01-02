@@ -126,7 +126,7 @@ std::string getExtension(const std::string& fileName)
  * Searches all packet in a given pcap file for a certain search criteria. Returns how many packets matched the search
  * criteria
  */
-int searchPcap(const std::string& pcapFilePath, std::string searchCriteria, std::ofstream* detailedReportFile)
+int searchPcap(const std::string& pcapFilePath, const std::string& searchCriteria, std::ofstream* detailedReportFile)
 {
 	// create the pcap/pcap-ng reader
 	std::unique_ptr<pcpp::IFileReaderDevice> reader = pcpp::IFileReaderDevice::tryCreateReader(pcapFilePath);

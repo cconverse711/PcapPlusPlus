@@ -8,6 +8,7 @@
 #include <ostream>
 #include <sstream>
 #include <functional>
+#include <utility>
 #include "DeprecationUtils.h"
 #include "ObjectPool.h"
 
@@ -304,7 +305,7 @@ namespace pcpp
 		/// @param[in] printer A log printer function that will be called for every log message
 		void setLogPrinter(LogPrinter printer)
 		{
-			m_LogPrinter = printer;
+			m_LogPrinter = std::move(printer);
 		}
 
 		/// Set the log printer back to the default printer

@@ -6,6 +6,7 @@
 #include "PacketUtils.h"
 #include "Logger.h"
 #include <sstream>
+#include <utility>
 #include <vector>
 #include "EndianPortable.h"
 #include "TimespecTimeval.h"
@@ -65,8 +66,9 @@ namespace pcpp
 	TcpReassembly::TcpReassembly(OnTcpMessageReady onMessageReadyCallback, void* userCookie,
 	                             OnTcpConnectionStart onConnectionStartCallback,
 	                             OnTcpConnectionEnd onConnectionEndCallback, const TcpReassemblyConfiguration& config)
-	    : m_OnMessageReadyCallback(onMessageReadyCallback), m_OnConnStart(onConnectionStartCallback),
-	      m_OnConnEnd(onConnectionEndCallback), m_UserCookie(userCookie), m_RemoveConnInfo(config.removeConnInfo),
+	    : m_OnMessageReadyCallback(std::move(onMessageReadyCallback)),
+	      m_OnConnStart(std::move(onConnectionStartCallback)), m_OnConnEnd(std::move(onConnectionEndCallback)),
+	      m_UserCookie(userCookie), m_RemoveConnInfo(config.removeConnInfo),
 	      m_ClosedConnectionDelay((config.closedConnectionDelay > 0) ? config.closedConnectionDelay : 5),
 	      m_MaxNumToClean((config.removeConnInfo && config.maxNumToClean == 0) ? 30 : config.maxNumToClean),
 	      m_MaxOutOfOrderFragments(config.maxOutOfOrderFragments),

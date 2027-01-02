@@ -237,7 +237,7 @@ namespace pcpp
 		KniDevice& operator=(const KniDevice&) = delete;
 
 		/// All instances of this class MUST be destroyed by KniDeviceList class
-		~KniDevice();
+		~KniDevice() override;
 
 	public:
 		/// Indicates whether the KNI device was initialized successfully

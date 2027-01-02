@@ -118,7 +118,7 @@ namespace pcpp
 		};
 
 		/// A destructor for PfRingDevice class
-		~PfRingDevice();
+		~PfRingDevice() override;
 
 		/// Get the MAC address of the current device
 		/// @return The MAC address of the current device

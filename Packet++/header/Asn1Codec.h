@@ -324,7 +324,8 @@ namespace pcpp
 
 		std::vector<std::string> toStringList() const override;
 
-		template <typename Iterator> void init(Asn1TagClass tagClass, uint8_t tagType, Iterator begin, Iterator end)
+		template <typename Iterator>
+		void init(Asn1TagClass tagClass, uint8_t tagType, const Iterator& begin, const Iterator& end)
 		{
 			m_TagType = tagType;
 			m_TagClass = tagClass;
