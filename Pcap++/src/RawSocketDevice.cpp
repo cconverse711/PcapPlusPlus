@@ -436,6 +436,7 @@ namespace pcpp
 		DWORD dwBytesRet;
 		// NULL is used instead of nullptr for Windows APIs. Check
 		// https://devblogs.microsoft.com/oldnewthing/20180307-00/?p=98175
+		// NOLINTNEXTLINE(modernize-use-nullptr)
 		if (WSAIoctl(fd, SIO_RCVALL, &n, sizeof(n), NULL, 0, &dwBytesRet, NULL, NULL) == SOCKET_ERROR)
 		{
 			PCPP_LOG_ERROR("Call to WSAIotcl(" << std::hex << SIO_RCVALL << ") failed with error code "
